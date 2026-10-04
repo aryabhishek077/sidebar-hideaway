@@ -16,11 +16,11 @@ export default function RiskMap({
   const { scenario } = useDemo();
   return (
     <MapCanvas center={[31.41, 78.31]} zoom={11}>
-      {layers.zones && <RiskZones scenario={scenario} hazard={hazard} />}
-      {layers.river && <River />}
-      {layers.roads && <Roads />}
-      {layers.shelters && <Shelters />}
-      {layers.infra && <Infra />}
+      {layers["zones"] && <RiskZones scenario={scenario} hazard={hazard} />}
+      {layers["river"] && <River />}
+      {layers["roads"] && <Roads />}
+      {layers["shelters"] && <Shelters />}
+      {layers["infra"] && <Infra />}
       <Villages scenario={scenario} selectedId={selectedId} onSelect={onSelect} hazard={hazard} />
     </MapCanvas>
   );

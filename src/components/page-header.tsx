@@ -29,7 +29,7 @@ const PAGES: Record<string, { title: string; desc: string }> = {
 export function PageHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { scenario, acknowledged } = useDemo();
-  const page = PAGES[pathname] ?? PAGES["/"];
+  const page = PAGES[pathname] ?? PAGES["/"]!;
   const unacknowledged = ALERTS.filter((a) => !acknowledged.includes(a.id));
 
   return (

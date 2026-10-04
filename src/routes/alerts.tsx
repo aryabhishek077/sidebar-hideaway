@@ -27,7 +27,7 @@ export const Route = createFileRoute("/alerts")({
 
 function AlertsPage() {
   const { acknowledged, acknowledge } = useDemo();
-  const [selectedId, setSelectedId] = useState(ALERTS[0].id);
+  const [selectedId, setSelectedId] = useState(ALERTS[0]!.id);
   const selected = ALERTS.find((a) => a.id === selectedId)!;
   const selectedLoc = loc(selected.locId);
   const isAck = acknowledged.includes(selected.id);

@@ -149,7 +149,7 @@ export const LOCATIONS: Location[] = [
 ];
 
 export function loc(id: string): Location {
-  return LOCATIONS.find((l) => l.id === id) ?? LOCATIONS[0];
+  return LOCATIONS.find((l) => l.id === id) ?? LOCATIONS[0]!;
 }
 
 /** Effective risk for a location under the current demo scenario. */

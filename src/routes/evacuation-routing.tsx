@@ -52,7 +52,7 @@ function EvacuationRouting() {
             <ul className="space-y-3">
               {EVAC_ROUTES.map((r) => {
                 const status = routeStatus(r, scenario);
-                const tone = STATUS_TONE[status];
+                const tone = STATUS_TONE[status]!;
                 const Icon = tone.icon;
                 return (
                   <li key={r.id}>

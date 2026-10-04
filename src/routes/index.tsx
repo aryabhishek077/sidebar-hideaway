@@ -64,14 +64,14 @@ function Overview() {
   );
   const topFlood = [...LOCATIONS].sort(
     (a, b) => riskFor(b, "flash_flood", scenario).score - riskFor(a, "flash_flood", scenario).score,
-  )[0];
+  )[0]!;
   const topLandslide = [...LOCATIONS].sort(
     (a, b) =>
       riskFor(b, "landslide", scenario).score - riskFor(a, "landslide", scenario).score,
-  )[0];
+  )[0]!;
   const exposed = scored.filter((s) => s.score >= 40);
   const peopleAtRisk = exposed.reduce((sum, s) => sum + s.loc.population, 0);
-  const ralchham = LOCATIONS[0];
+  const ralchham = LOCATIONS[0]!;
   const ralchhamFlood = riskFor(ralchham, "flash_flood", scenario);
 
   const trendData = ENV_TREND.map((d) => ({ ...d, soil: Math.min(98, d.soil + (scenario ? 8 : 0)) }));
