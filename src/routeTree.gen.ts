@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AffectedAreasRouteImport } from './routes/affected-areas'
+import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as DisasterEocRouteImport } from './routes/disaster-eoc'
+import { Route as EvacuationRoutingRouteImport } from './routes/evacuation-routing'
 import { Route as RiskAnalysisRouteImport } from './routes/risk-analysis'
 import { Route as RiskMapRouteImport } from './routes/risk-map'
 import { Route as RiskTrajectoryRouteImport } from './routes/risk-trajectory'
@@ -26,9 +28,19 @@ const AffectedAreasRoute = AffectedAreasRouteImport.update({
   path: '/affected-areas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DisasterEocRoute = DisasterEocRouteImport.update({
   id: '/disaster-eoc',
   path: '/disaster-eoc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvacuationRoutingRoute = EvacuationRoutingRouteImport.update({
+  id: '/evacuation-routing',
+  path: '/evacuation-routing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RiskAnalysisRoute = RiskAnalysisRouteImport.update({
@@ -50,7 +62,9 @@ const RiskTrajectoryRoute = RiskTrajectoryRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/affected-areas': typeof AffectedAreasRoute
+  '/alerts': typeof AlertsRoute
   '/disaster-eoc': typeof DisasterEocRoute
+  '/evacuation-routing': typeof EvacuationRoutingRoute
   '/risk-analysis': typeof RiskAnalysisRoute
   '/risk-map': typeof RiskMapRoute
   '/risk-trajectory': typeof RiskTrajectoryRoute
@@ -58,7 +72,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/affected-areas': typeof AffectedAreasRoute
+  '/alerts': typeof AlertsRoute
   '/disaster-eoc': typeof DisasterEocRoute
+  '/evacuation-routing': typeof EvacuationRoutingRoute
   '/risk-analysis': typeof RiskAnalysisRoute
   '/risk-map': typeof RiskMapRoute
   '/risk-trajectory': typeof RiskTrajectoryRoute
@@ -67,7 +83,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/affected-areas': typeof AffectedAreasRoute
+  '/alerts': typeof AlertsRoute
   '/disaster-eoc': typeof DisasterEocRoute
+  '/evacuation-routing': typeof EvacuationRoutingRoute
   '/risk-analysis': typeof RiskAnalysisRoute
   '/risk-map': typeof RiskMapRoute
   '/risk-trajectory': typeof RiskTrajectoryRoute
@@ -77,7 +95,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/affected-areas'
+    | '/alerts'
     | '/disaster-eoc'
+    | '/evacuation-routing'
     | '/risk-analysis'
     | '/risk-map'
     | '/risk-trajectory'
@@ -85,7 +105,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/affected-areas'
+    | '/alerts'
     | '/disaster-eoc'
+    | '/evacuation-routing'
     | '/risk-analysis'
     | '/risk-map'
     | '/risk-trajectory'
@@ -93,7 +115,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/affected-areas'
+    | '/alerts'
     | '/disaster-eoc'
+    | '/evacuation-routing'
     | '/risk-analysis'
     | '/risk-map'
     | '/risk-trajectory'
@@ -102,7 +126,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AffectedAreasRoute: typeof AffectedAreasRoute
+  AlertsRoute: typeof AlertsRoute
   DisasterEocRoute: typeof DisasterEocRoute
+  EvacuationRoutingRoute: typeof EvacuationRoutingRoute
   RiskAnalysisRoute: typeof RiskAnalysisRoute
   RiskMapRoute: typeof RiskMapRoute
   RiskTrajectoryRoute: typeof RiskTrajectoryRoute
@@ -124,11 +150,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AffectedAreasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/disaster-eoc': {
       id: '/disaster-eoc'
       path: '/disaster-eoc'
       fullPath: '/disaster-eoc'
       preLoaderRoute: typeof DisasterEocRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evacuation-routing': {
+      id: '/evacuation-routing'
+      path: '/evacuation-routing'
+      fullPath: '/evacuation-routing'
+      preLoaderRoute: typeof EvacuationRoutingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/risk-analysis': {
@@ -158,7 +198,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AffectedAreasRoute: AffectedAreasRoute,
+  AlertsRoute: AlertsRoute,
   DisasterEocRoute: DisasterEocRoute,
+  EvacuationRoutingRoute: EvacuationRoutingRoute,
   RiskAnalysisRoute: RiskAnalysisRoute,
   RiskMapRoute: RiskMapRoute,
   RiskTrajectoryRoute: RiskTrajectoryRoute,
