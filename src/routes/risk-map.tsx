@@ -78,7 +78,7 @@ function RiskMapPage() {
             <div key={d.key} className="flex items-center gap-2">
               <Checkbox
                 id={`layer-${d.key}`}
-                checked={layers[d.key]}
+                checked={!!layers[d.key]}
                 onCheckedChange={(c) => setLayers((l) => ({ ...l, [d.key]: !!c }))}
               />
               <Label htmlFor={`layer-${d.key}`} className="text-sm font-normal">

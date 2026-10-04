@@ -56,7 +56,7 @@ export default function EvacuationMap({ selectedRoute }: { selectedRoute: string
       <CircleMarker
         center={[31.362, 78.415]}
         radius={6}
-        pathOptions={{ color: "#ffffff", weight: 2, fillColor: LEVEL_HEX.CRITICAL, fillOpacity: 1 }}
+        pathOptions={{ color: "#ffffff", weight: 2, fillColor: LEVEL_HEX["CRITICAL"], fillOpacity: 1 }}
       >
         <Tooltip direction="top" offset={[0, -8]}>
           <span className="text-xs font-semibold">Road blocked</span>

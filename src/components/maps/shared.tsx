@@ -90,10 +90,10 @@ export function Villages({
   hazard,
 }: {
   scenario: boolean;
-  selectedId?: string;
-  onSelect?: (id: string) => void;
+  selectedId?: string | undefined;
+  onSelect?: ((id: string) => void) | undefined;
   /** Pin marker color to one hazard; defaults to each village's dominant hazard. */
-  hazard?: Hazard;
+  hazard?: Hazard | undefined;
 }) {
   return (
     <>
