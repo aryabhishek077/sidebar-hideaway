@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AffectedAreasRouteImport } from './routes/affected-areas'
+import { Route as AlertsRouteImport } from './routes/alerts'
+import { Route as DisasterEocRouteImport } from './routes/disaster-eoc'
+import { Route as EvacuationRoutingRouteImport } from './routes/evacuation-routing'
+import { Route as ModelPerformanceRouteImport } from './routes/model-performance'
+import { Route as PredictionsRouteImport } from './routes/predictions'
+import { Route as RiskAnalysisRouteImport } from './routes/risk-analysis'
+import { Route as RiskMapRouteImport } from './routes/risk-map'
+import { Route as RiskTrajectoryRouteImport } from './routes/risk-trajectory'
+import { Route as VerificationRouteImport } from './routes/verification'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AffectedAreasRoute = AffectedAreasRouteImport.update({
+  id: '/affected-areas',
+  path: '/affected-areas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisasterEocRoute = DisasterEocRouteImport.update({
+  id: '/disaster-eoc',
+  path: '/disaster-eoc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvacuationRoutingRoute = EvacuationRoutingRouteImport.update({
+  id: '/evacuation-routing',
+  path: '/evacuation-routing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModelPerformanceRoute = ModelPerformanceRouteImport.update({
+  id: '/model-performance',
+  path: '/model-performance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PredictionsRoute = PredictionsRouteImport.update({
+  id: '/predictions',
+  path: '/predictions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskAnalysisRoute = RiskAnalysisRouteImport.update({
+  id: '/risk-analysis',
+  path: '/risk-analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskMapRoute = RiskMapRouteImport.update({
+  id: '/risk-map',
+  path: '/risk-map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskTrajectoryRoute = RiskTrajectoryRouteImport.update({
+  id: '/risk-trajectory',
+  path: '/risk-trajectory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerificationRoute = VerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/affected-areas': typeof AffectedAreasRoute
+  '/alerts': typeof AlertsRoute
+  '/disaster-eoc': typeof DisasterEocRoute
+  '/evacuation-routing': typeof EvacuationRoutingRoute
+  '/model-performance': typeof ModelPerformanceRoute
+  '/predictions': typeof PredictionsRoute
+  '/risk-analysis': typeof RiskAnalysisRoute
+  '/risk-map': typeof RiskMapRoute
+  '/risk-trajectory': typeof RiskTrajectoryRoute
+  '/verification': typeof VerificationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/affected-areas': typeof AffectedAreasRoute
+  '/alerts': typeof AlertsRoute
+  '/disaster-eoc': typeof DisasterEocRoute
+  '/evacuation-routing': typeof EvacuationRoutingRoute
+  '/model-performance': typeof ModelPerformanceRoute
+  '/predictions': typeof PredictionsRoute
+  '/risk-analysis': typeof RiskAnalysisRoute
+  '/risk-map': typeof RiskMapRoute
+  '/risk-trajectory': typeof RiskTrajectoryRoute
+  '/verification': typeof VerificationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/affected-areas': typeof AffectedAreasRoute
+  '/alerts': typeof AlertsRoute
+  '/disaster-eoc': typeof DisasterEocRoute
+  '/evacuation-routing': typeof EvacuationRoutingRoute
+  '/model-performance': typeof ModelPerformanceRoute
+  '/predictions': typeof PredictionsRoute
+  '/risk-analysis': typeof RiskAnalysisRoute
+  '/risk-map': typeof RiskMapRoute
+  '/risk-trajectory': typeof RiskTrajectoryRoute
+  '/verification': typeof VerificationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/affected-areas'
+    | '/alerts'
+    | '/disaster-eoc'
+    | '/evacuation-routing'
+    | '/model-performance'
+    | '/predictions'
+    | '/risk-analysis'
+    | '/risk-map'
+    | '/risk-trajectory'
+    | '/verification'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/affected-areas'
+    | '/alerts'
+    | '/disaster-eoc'
+    | '/evacuation-routing'
+    | '/model-performance'
+    | '/predictions'
+    | '/risk-analysis'
+    | '/risk-map'
+    | '/risk-trajectory'
+    | '/verification'
+  id:
+    | '__root__'
+    | '/'
+    | '/affected-areas'
+    | '/alerts'
+    | '/disaster-eoc'
+    | '/evacuation-routing'
+    | '/model-performance'
+    | '/predictions'
+    | '/risk-analysis'
+    | '/risk-map'
+    | '/risk-trajectory'
+    | '/verification'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AffectedAreasRoute: typeof AffectedAreasRoute
+  AlertsRoute: typeof AlertsRoute
+  DisasterEocRoute: typeof DisasterEocRoute
+  EvacuationRoutingRoute: typeof EvacuationRoutingRoute
+  ModelPerformanceRoute: typeof ModelPerformanceRoute
+  PredictionsRoute: typeof PredictionsRoute
+  RiskAnalysisRoute: typeof RiskAnalysisRoute
+  RiskMapRoute: typeof RiskMapRoute
+  RiskTrajectoryRoute: typeof RiskTrajectoryRoute
+  VerificationRoute: typeof VerificationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/affected-areas': {
+      id: '/affected-areas'
+      path: '/affected-areas'
+      fullPath: '/affected-areas'
+      preLoaderRoute: typeof AffectedAreasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disaster-eoc': {
+      id: '/disaster-eoc'
+      path: '/disaster-eoc'
+      fullPath: '/disaster-eoc'
+      preLoaderRoute: typeof DisasterEocRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evacuation-routing': {
+      id: '/evacuation-routing'
+      path: '/evacuation-routing'
+      fullPath: '/evacuation-routing'
+      preLoaderRoute: typeof EvacuationRoutingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/model-performance': {
+      id: '/model-performance'
+      path: '/model-performance'
+      fullPath: '/model-performance'
+      preLoaderRoute: typeof ModelPerformanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/predictions': {
+      id: '/predictions'
+      path: '/predictions'
+      fullPath: '/predictions'
+      preLoaderRoute: typeof PredictionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk-analysis': {
+      id: '/risk-analysis'
+      path: '/risk-analysis'
+      fullPath: '/risk-analysis'
+      preLoaderRoute: typeof RiskAnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk-map': {
+      id: '/risk-map'
+      path: '/risk-map'
+      fullPath: '/risk-map'
+      preLoaderRoute: typeof RiskMapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk-trajectory': {
+      id: '/risk-trajectory'
+      path: '/risk-trajectory'
+      fullPath: '/risk-trajectory'
+      preLoaderRoute: typeof RiskTrajectoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verification': {
+      id: '/verification'
+      path: '/verification'
+      fullPath: '/verification'
+      preLoaderRoute: typeof VerificationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AffectedAreasRoute: AffectedAreasRoute,
+  AlertsRoute: AlertsRoute,
+  DisasterEocRoute: DisasterEocRoute,
+  EvacuationRoutingRoute: EvacuationRoutingRoute,
+  ModelPerformanceRoute: ModelPerformanceRoute,
+  PredictionsRoute: PredictionsRoute,
+  RiskAnalysisRoute: RiskAnalysisRoute,
+  RiskMapRoute: RiskMapRoute,
+  RiskTrajectoryRoute: RiskTrajectoryRoute,
+  VerificationRoute: VerificationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
