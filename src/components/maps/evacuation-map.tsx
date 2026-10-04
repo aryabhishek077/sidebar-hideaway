@@ -1,5 +1,5 @@
-import { Circle, Polyline, Tooltip } from "react-leaflet";
-import { MapCanvas, FLOOD_HEX, LEVEL_HEX, River, Shelters } from "./shared";
+import { Circle, CircleMarker, Polyline, Tooltip } from "react-leaflet";
+import { MapCanvas, LEVEL_HEX, FLOOD_HEX, River, Shelters } from "./shared";
 import { EVAC_ROUTES, FLOOD_ZONES, loc, routeStatus } from "@/lib/demo-data";
 
 const STATUS_STYLE = {
@@ -52,42 +52,28 @@ export default function EvacuationMap({ selectedRoute }: { selectedRoute: string
           </Polyline>
         );
       })}
-      {/* Blockage marker for R3 */}
-      <TooltipWrapper />
+      {/* R3 blockage point */}
+      <CircleMarker
+        center={[31.362, 78.415]}
+        radius={6}
+        pathOptions={{ color: "#ffffff", weight: 2, fillColor: LEVEL_HEX.CRITICAL, fillOpacity: 1 }}
+      >
+        <Tooltip direction="top" offset={[0, -8]}>
+          <span className="text-xs font-semibold">Road blocked</span>
+          <br />
+          <span className="text-xs">Landslide debris at 4.1 km marker</span>
+        </Tooltip>
+      </CircleMarker>
       <Shelters />
-      <OriginMarker />
+      <CircleMarker
+        center={[31.408, 78.328]}
+        radius={11}
+        pathOptions={{ color: "#ffffff", weight: 3, fillColor: "#0f172a", fillOpacity: 1 }}
+      >
+        <Tooltip direction="top" offset={[0, -8]}>
+          <span className="text-xs font-semibold">Origin · Ralchham</span>
+        </Tooltip>
+      </CircleMarker>
     </MapCanvas>
-  );
-}
-
-function OriginMarker() {
-  const { CircleMarker } = require("react-leaflet") as typeof import("react-leaflet");
-  return (
-    <CircleMarker
-      center={[31.408, 78.328]}
-      radius={11}
-      pathOptions={{ color: "#ffffff", weight: 3, fillColor: "#0f172a", fillOpacity: 1 }}
-    >
-      <Tooltip direction="top" offset={[0, -8]}>
-        <span className="text-xs font-semibold">Origin · Ralchham</span>
-      </Tooltip>
-    </CircleMarker>
-  );
-}
-
-function TooltipWrapper() {
-  const { CircleMarker } = require("react-leaflet") as typeof import("react-leaflet");
-  return (
-    <CircleMarker
-      center={[31.362, 78.415]}
-      radius={6}
-      pathOptions={{ color: "#ffffff", weight: 2, fillColor: LEVEL_HEX.CRITICAL, fillOpacity: 1 }}
-    >
-      <Tooltip direction="top" offset={[0, -8]}>
-        <span className="text-xs font-semibold">Road blocked</span>
-        <br />
-        <span className="text-xs">Landslide debris at 4.1 km marker</span>
-      </Tooltip>
-    </CircleMarker>
   );
 }
