@@ -77,6 +77,3 @@ Future Scope
 - Validate classical and quantum-inspired optimization on identical datasets.
 - Expand modelling for road freight fleets.
 - Measure actual fuel savings, emission reductions, and operational reliability.
-B.Tech Computer Science & Engineering
-
-Fr. C. Rodrigues Institute of Technology, Vashi
