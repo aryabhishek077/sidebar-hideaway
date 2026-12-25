@@ -1,11 +1,6 @@
 Quantum-Inspired Fuel Consumption Prediction & Green Fleet Optimization
 A decision-support prototype for improving fuel efficiency in cargo shipping and transportation fleets through fuel prediction and multi-objective optimization.
 
-Problem Statement: SIH26138
-Domain: Sustainable Transportation · Maritime Logistics · AI/ML · Optimization
-Overview
-Fuel consumption is a major operational cost in maritime and road logistics. Fuel usage depends on factors such as vehicle or vessel speed, payload, route conditions, weather, and operational constraints.
-
 This project proposes an intelligent fleet planning system that evaluates alternative journey configurations and recommends plans that reduce fuel consumption, operating costs, and carbon emissions while respecting delivery deadlines.
 Key Features
 - Hybrid fuel prediction: Combines physics-based fuel estimation with machine learning.
